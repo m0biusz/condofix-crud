@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#112b3f">
+  <title>CondoFix | Gestão condominial</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <svg class="icon-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><path d="M4 21V4a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v17M2 21h20M8 7h2m4 0h2M8 11h2m4 0h2M8 15h2m4 0h2M10 21v-3h4v3"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V10Zm6 11v-8h6v8"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2H3Zm13-15a3 3 0 0 1 0 6m1 4a5 5 0 0 1 4 5h-3"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 4h8l10 10-7 7L4 11V4Zm5 4h.01"/></symbol>
+    <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4V5Zm9 0v14"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5m5-4 4-4-4-4m-9 4h13"/></symbol>
+  </svg>
+
+  <section id="auth-screen" class="auth-screen" aria-labelledby="auth-title">
+    <div class="auth-brand">
+      <div class="auth-brand-top"><span class="brand-mark brand-mark-light">C</span><span>CONDOFIX</span></div>
+      <div class="auth-story">
+        <div class="eyebrow light">GESTÃO MAIS CLARA</div>
+        <h1>Um lugar para<br>cuidar de cada<br><em>detalhe.</em></h1>
+        <p>Condomínios, pessoas e solicitações organizados em um fluxo simples de acompanhar.</p>
+      </div>
+      <div class="building-art" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <p class="auth-caption">CondoFix · Painel de gestão condominial</p>
+    </div>
+    <div class="auth-form-side">
+      <div class="auth-card">
+        <div class="eyebrow">ÁREA ADMINISTRATIVA</div>
+        <h2 id="auth-title">Bem-vindo de volta.</h2>
+        <p>Entre com as credenciais configuradas para a API do CondoFix.</p>
+        <form id="login-form">
+          <label for="login-user">Usuário</label>
+          <input id="login-user" name="username" type="text" autocomplete="username" placeholder="Seu usuário" required>
+          <label for="login-password">Senha</label>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Sua senha" required>
+          <p id="login-error" class="form-error" role="alert" hidden></p>
+          <button id="login-button" class="button button-primary auth-submit" type="submit">Acessar painel <svg class="icon"><use href="#i-arrow"></use></svg></button>
+        </form>
+        <div class="auth-hint">Acesso de demonstração. Consulte o README para as credenciais locais.</div>
+      </div>
+    </div>
+  </section>
+
+  <div id="app-shell" class="app-shell" hidden>
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand"><span class="brand-mark">C</span><div><strong>CONDOFIX</strong><small>Gestão condominial</small></div></div>
+      <p class="nav-label">MENU PRINCIPAL</p>
+      <nav id="main-nav" aria-label="Navegação principal">
+        <button class="nav-item active" data-section="dashboard"><svg class="icon"><use href="#i-grid"></use></svg><span>Visão geral</span></button>
+        <button class="nav-item" data-section="chamados"><svg class="icon"><use href="#i-ticket"></use></svg><span>Chamados</span></button>
+        <button class="nav-item" data-section="condominios"><svg class="icon"><use href="#i-building"></use></svg><span>Condomínios</span></button>
+        <button class="nav-item" data-section="unidades"><svg class="icon"><use href="#i-home"></use></svg><span>Unidades</span></button>
+        <button class="nav-item" data-section="usuarios"><svg class="icon"><use href="#i-users"></use></svg><span>Usuários</span></button>
+        <button class="nav-item" data-section="categorias"><svg class="icon"><use href="#i-tag"></use></svg><span>Categorias</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-tip"><span class="tip-dot"></span><strong>Seu espaço em ordem</strong><span>Acompanhe cada solicitação do início ao fim.</span></div>
+        <button id="logout-button" class="logout-button"><svg class="icon"><use href="#i-logout"></use></svg>Sair do painel</button>
+        <small>Projeto de João Eduardo Panissa</small>
+      </div>
+    </aside>
+    <div id="sidebar-overlay" class="sidebar-overlay" hidden></div>
+    <main class="main-area">
+      <header class="topbar">
+        <button id="menu-button" class="icon-button mobile-menu" aria-label="Abrir menu"><svg class="icon"><use href="#i-menu"></use></svg></button>
+        <div class="topbar-path">Área administrativa <span>/</span> <strong id="breadcrumb">Visão geral</strong></div>
+        <div class="topbar-right"><span class="live-dot"></span> Painel conectado <span class="avatar">AD</span></div>
+      </header>
+      <div class="content">
+        <div class="page-heading">
+          <div><div id="page-eyebrow" class="eyebrow">PAINEL DE CONTROLE</div><h1 id="page-title">Visão geral</h1><p id="page-subtitle">Acompanhe o que acontece no seu condomínio.</p></div>
+          <div id="heading-action"></div>
+        </div>
+        <div id="main-content" aria-live="polite"></div>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="form-dialog" class="modal">
+    <form id="entity-form" novalidate>
+      <div class="modal-head"><div><div class="eyebrow">CONDOFIX</div><h2 id="form-title">Novo cadastro</h2><p id="form-subtitle"></p></div><button type="button" class="icon-button" data-close-form aria-label="Fechar"><svg class="icon"><use href="#i-x"></use></svg></button></div>
+      <div id="form-fields" class="form-fields"></div>
+      <p id="form-error" class="form-error" role="alert" hidden></p>
+      <div class="modal-actions"><button type="button" class="button button-ghost" data-close-form>Cancelar</button><button id="save-button" type="submit" class="button button-primary">Salvar</button></div>
+    </form>
+  </dialog>
+  <dialog id="confirm-dialog" class="modal confirm-modal">
+    <div class="confirm-icon">!</div><h2>Excluir registro?</h2><p id="confirm-text"></p>
+    <div class="modal-actions"><button id="cancel-delete" class="button button-ghost">Cancelar</button><button id="confirm-delete" class="button button-danger">Excluir registro</button></div>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
