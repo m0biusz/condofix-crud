@@ -4,6 +4,7 @@ import br.edu.unoesc.condofix.service.BadRequestException;
 import br.edu.unoesc.condofix.service.ConflictException;
 import br.edu.unoesc.condofix.service.NotFoundException;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.data.mapping.PropertyReferenceException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -26,6 +27,12 @@ public class ApiExceptionHandler {
     @ExceptionHandler(ConflictException.class)
     ProblemDetail conflict(ConflictException e) {
         return problem(HttpStatus.CONFLICT, e.getMessage());
+    }
+
+    @ExceptionHandler(PropertyReferenceException.class)
+    ProblemDetail invalidSort(PropertyReferenceException e) {
+        return problem(HttpStatus.BAD_REQUEST,
+            "Campo de ordenação inválido: " + e.getPropertyName() + ". Exemplo: sort=id,asc");
     }
 
     @ExceptionHandler(DataIntegrityViolationException.class)
