@@ -4,7 +4,7 @@ set -euo pipefail
 
 BASE_URL="${BASE_URL:-http://localhost:8080}"
 AUTH_USER="${APP_ADMIN_USERNAME:-admin}"
-AUTH_PASS="${APP_ADMIN_PASSWORD:-troque-este-acesso-local}"
+AUTH_PASS="${APP_ADMIN_PASSWORD:-12345678}"
 UNIQUE_CNPJ="$(date +%s%N | cut -c1-14)"
 
 api() {
@@ -18,11 +18,11 @@ expect_field() {
 }
 
 condominio="$(api -X POST -d "{\"nome\":\"Residencial Teste\",\"cnpj\":\"${UNIQUE_CNPJ}\"}" "${BASE_URL}/api/condominios" | id_of)"
-categoria="$(api -X POST -d "{\"nome\":\"Elétrica ${UNIQUE_CNPJ}\",\"descricao\":\"Instalações\"}" "${BASE_URL}/api/categorias" | id_of)"
+categoria="$(api -X POST -d "{\"nome\":\"Eletrica ${UNIQUE_CNPJ}\",\"descricao\":\"Instalacoes\"}" "${BASE_URL}/api/categorias" | id_of)"
 unidade="$(api -X POST -d "{\"condominioId\":${condominio},\"bloco\":\"A\",\"numero\":\"101\"}" "${BASE_URL}/api/unidades" | id_of)"
-autor="$(api -X POST -d "{\"condominioId\":${condominio},\"unidadeId\":${unidade},\"nome\":\"João\",\"email\":\"joao+${UNIQUE_CNPJ}@example.test\",\"perfil\":\"MORADOR\"}" "${BASE_URL}/api/usuarios" | id_of)"
-tecnico="$(api -X POST -d "{\"condominioId\":${condominio},\"nome\":\"Técnico\",\"email\":\"tecnico+${UNIQUE_CNPJ}@example.test\",\"perfil\":\"MANUTENCAO\"}" "${BASE_URL}/api/usuarios" | id_of)"
-chamado="$(api -X POST -d "{\"condominioId\":${condominio},\"categoriaId\":${categoria},\"autorId\":${autor},\"unidadeId\":${unidade},\"titulo\":\"Lâmpada\",\"descricao\":\"Lâmpada apagada\",\"localTexto\":\"Corredor A\"}" "${BASE_URL}/api/chamados" | id_of)"
+autor="$(api -X POST -d "{\"condominioId\":${condominio},\"unidadeId\":${unidade},\"nome\":\"Joao\",\"email\":\"joao+${UNIQUE_CNPJ}@example.test\",\"perfil\":\"MORADOR\"}" "${BASE_URL}/api/usuarios" | id_of)"
+tecnico="$(api -X POST -d "{\"condominioId\":${condominio},\"nome\":\"Tecnico\",\"email\":\"tecnico+${UNIQUE_CNPJ}@example.test\",\"perfil\":\"MANUTENCAO\"}" "${BASE_URL}/api/usuarios" | id_of)"
+chamado="$(api -X POST -d "{\"condominioId\":${condominio},\"categoriaId\":${categoria},\"autorId\":${autor},\"unidadeId\":${unidade},\"titulo\":\"Lampada\",\"descricao\":\"Lampada apagada\",\"localTexto\":\"Corredor A\"}" "${BASE_URL}/api/chamados" | id_of)"
 
 api "${BASE_URL}/api/condominios/${condominio}" | expect_field nome 'Residencial Teste'
 api "${BASE_URL}/api/chamados/${chamado}" | expect_field status ABERTO
@@ -31,10 +31,10 @@ for resource in condominios categorias unidades usuarios chamados; do
 done
 
 api -X PUT -d "{\"nome\":\"Residencial Atualizado\",\"cnpj\":\"${UNIQUE_CNPJ}\"}" "${BASE_URL}/api/condominios/${condominio}" | expect_field nome 'Residencial Atualizado'
-api -X PUT -d "{\"nome\":\"Manutenção ${UNIQUE_CNPJ}\",\"descricao\":\"Geral\"}" "${BASE_URL}/api/categorias/${categoria}" | expect_field descricao Geral
+api -X PUT -d "{\"nome\":\"Manutencao ${UNIQUE_CNPJ}\",\"descricao\":\"Geral\"}" "${BASE_URL}/api/categorias/${categoria}" | expect_field descricao Geral
 api -X PUT -d "{\"condominioId\":${condominio},\"bloco\":\"B\",\"numero\":\"101\"}" "${BASE_URL}/api/unidades/${unidade}" | expect_field bloco B
-api -X PUT -d "{\"condominioId\":${condominio},\"unidadeId\":${unidade},\"nome\":\"João Silva\",\"email\":\"joao+${UNIQUE_CNPJ}@example.test\",\"perfil\":\"MORADOR\"}" "${BASE_URL}/api/usuarios/${autor}" | expect_field nome 'João Silva'
-api -X PUT -d "{\"categoriaId\":${categoria},\"unidadeId\":${unidade},\"responsavelId\":${tecnico},\"titulo\":\"Lâmpada\",\"descricao\":\"Verificar fiação\",\"localTexto\":\"Corredor B\",\"prioridadeSugerida\":\"NORMAL\",\"prioridade\":\"ALTA\",\"status\":\"EM_ANALISE\",\"visibilidade\":\"PRIVADO\"}" "${BASE_URL}/api/chamados/${chamado}" | expect_field status EM_ANALISE
+api -X PUT -d "{\"condominioId\":${condominio},\"unidadeId\":${unidade},\"nome\":\"Joao Silva\",\"email\":\"joao+${UNIQUE_CNPJ}@example.test\",\"perfil\":\"MORADOR\"}" "${BASE_URL}/api/usuarios/${autor}" | expect_field nome 'Joao Silva'
+api -X PUT -d "{\"categoriaId\":${categoria},\"unidadeId\":${unidade},\"responsavelId\":${tecnico},\"titulo\":\"Lampada\",\"descricao\":\"Verificar fiacao\",\"localTexto\":\"Corredor B\",\"prioridadeSugerida\":\"NORMAL\",\"prioridade\":\"ALTA\",\"status\":\"EM_ANALISE\",\"visibilidade\":\"PRIVADO\"}" "${BASE_URL}/api/chamados/${chamado}" | expect_field status EM_ANALISE
 
 api -X DELETE "${BASE_URL}/api/chamados/${chamado}" >/dev/null
 api -X DELETE "${BASE_URL}/api/usuarios/${autor}" >/dev/null
