@@ -76,6 +76,6 @@ Se o nome da categoria já existir, use outro nome exclusivo. A categoria do exe
 
 - Apresente os slides e grave a demonstração com **tela compartilhada, câmera e microfone abertos**.
 - Publique na atividade da UNOESC a apresentação e o vídeo gravado. O arquivo de slides e este roteiro estão no GitHub; o vídeo precisa ser produzido por você.
-- Se quiser adicionar o vídeo ao GitHub depois, use um arquivo compatível com o limite da plataforma ou publique um link para a gravação em `docs/apresentacao/README.md` após a gravação.
+- Se quiser adicionar o vídeo ao GitHub depois, use um arquivo compatível com o limite da plataforma ou publique um link para a gravação no `README.md` do repositório após a gravação.
 
 **Repositório do projeto:** https://github.com/m0biusz/condofix-crud
