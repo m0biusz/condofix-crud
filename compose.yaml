@@ -26,7 +26,7 @@ services:
       DB_USER: condofix
       DB_PASSWORD: ${DB_PASSWORD:-condofix_dev_local}
       APP_ADMIN_USERNAME: ${APP_ADMIN_USERNAME:-admin}
-      APP_ADMIN_PASSWORD: ${APP_ADMIN_PASSWORD:-troque-este-acesso-local}
+      APP_ADMIN_PASSWORD: ${APP_ADMIN_PASSWORD:-12345678}
     ports:
       - "127.0.0.1:8080:8080"
 volumes:
