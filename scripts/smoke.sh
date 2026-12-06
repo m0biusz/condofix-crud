@@ -17,6 +17,26 @@ expect_field() {
   python3 -c 'import json,sys; key,want=sys.argv[1:]; got=str(json.load(sys.stdin)[key]); assert got==want, f"{key}: {got} != {want}"' "$1" "$2"
 }
 
+echo 'Aguardando a API ficar pronta...'
+ready=false
+for attempt in {1..60}; do
+  status="$(curl -s -m 3 -o /dev/null -w '%{http_code}' -u "${AUTH_USER}:${AUTH_PASS}" "${BASE_URL}/api/categorias?size=1" || true)"
+  if [ "$status" = 200 ]; then
+    ready=true
+    break
+  fi
+  if [ "$status" = 401 ] || [ "$status" = 403 ]; then
+    echo 'Autenticacao recusada. Confira APP_ADMIN_USERNAME e APP_ADMIN_PASSWORD no Compose e no ambiente.' >&2
+    exit 1
+  fi
+  sleep 2
+done
+if [ "$ready" != true ]; then
+  echo "A API nao respondeu com HTTP 200 em 120 segundos (ultimo status: ${status:-sem resposta}). Verifique: docker compose logs --tail=100 api" >&2
+  exit 1
+fi
+echo 'API pronta; iniciando teste de CRUD.'
+
 condominio="$(api -X POST -d "{\"nome\":\"Residencial Teste\",\"cnpj\":\"${UNIQUE_CNPJ}\"}" "${BASE_URL}/api/condominios" | id_of)"
 categoria="$(api -X POST -d "{\"nome\":\"Eletrica ${UNIQUE_CNPJ}\",\"descricao\":\"Instalacoes\"}" "${BASE_URL}/api/categorias" | id_of)"
 unidade="$(api -X POST -d "{\"condominioId\":${condominio},\"bloco\":\"A\",\"numero\":\"101\"}" "${BASE_URL}/api/unidades" | id_of)"
