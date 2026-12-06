@@ -35,7 +35,7 @@ Para entrar no painel e usar o Swagger, informe as credenciais de **desenvolvime
 
 O painel mostra totais e chamados recentes. As tabelas exibem 10 registros por página; a busca e o filtro de situação atuam na **página atual**. Os campos de unidades, autores e responsáveis são limitados ao condomínio selecionado. As credenciais permanecem apenas na memória da aba, portanto é preciso entrar novamente após recarregar a página. A interface e a API compartilham a mesma origem; não há configuração de CORS ou etapa de build do frontend.
 
-Para validar um ciclo completo de **criar, ler, atualizar e excluir** os cinco recursos (também no Git Bash do Windows):
+Para validar um ciclo completo de **criar, ler, atualizar e excluir** os cinco recursos (também no Git Bash do Windows), execute o script após subir o Compose. Ele aguarda até dois minutos pela API antes de iniciar o teste:
 
     bash scripts/smoke.sh
 
