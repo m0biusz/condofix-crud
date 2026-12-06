@@ -24,7 +24,7 @@ Na primeira execução, o Maven baixa as dependências e o Flyway cria as tabela
 - Swagger UI: http://localhost:8080/swagger-ui.html
 - Especificação OpenAPI: http://localhost:8080/v3/api-docs
 
-Para entrar no painel e usar o Swagger, informe as credenciais de **desenvolvimento local** do Compose: usuário **admin**, senha **troque-este-acesso-local**. No Swagger, clique em **Authorize**. Altere APP_ADMIN_USERNAME, APP_ADMIN_PASSWORD, DB_PASSWORD e MYSQL_ROOT_PASSWORD no ambiente antes de usar dados reais.
+Para entrar no painel e usar o Swagger, informe as credenciais de **desenvolvimento local** do Compose: usuário **admin**, senha **12345678**. Esta senha é pública e serve somente à demonstração local. No Swagger, clique em **Authorize**. Altere APP_ADMIN_USERNAME, APP_ADMIN_PASSWORD, DB_PASSWORD e MYSQL_ROOT_PASSWORD no ambiente antes de usar dados reais.
 
 ### Como usar a interface
 
@@ -35,11 +35,11 @@ Para entrar no painel e usar o Swagger, informe as credenciais de **desenvolvime
 
 O painel mostra totais e chamados recentes. As tabelas exibem 10 registros por página; a busca e o filtro de situação atuam na **página atual**. Os campos de unidades, autores e responsáveis são limitados ao condomínio selecionado. As credenciais permanecem apenas na memória da aba, portanto é preciso entrar novamente após recarregar a página. A interface e a API compartilham a mesma origem; não há configuração de CORS ou etapa de build do frontend.
 
-Para validar um ciclo completo de **criar, ler, atualizar e excluir** os cinco recursos:
+Para validar um ciclo completo de **criar, ler, atualizar e excluir** os cinco recursos (também no Git Bash do Windows):
 
     bash scripts/smoke.sh
 
-Para encerrar preservando o banco: docker compose down. Para zerar os dados locais de teste: docker compose down -v (isso remove o volume do MySQL).
+Após alterar `compose.yaml`, execute `docker compose up -d --force-recreate api` para aplicar a nova senha sem apagar os dados. Para encerrar preservando o banco: docker compose down. Para zerar os dados locais de teste: docker compose down -v (isso remove o volume do MySQL).
 
 ## Execução com Maven e MySQL local
 
@@ -55,7 +55,7 @@ Configure as variáveis de ambiente antes de iniciar (o arquivo .env.example lis
     export DB_USER='condofix'
     export DB_PASSWORD='uma-senha-forte'
     export APP_ADMIN_USERNAME='admin'
-    export APP_ADMIN_PASSWORD='uma-outra-senha-forte'
+    export APP_ADMIN_PASSWORD='12345678'
     mvn clean test
     mvn spring-boot:run
 
@@ -71,15 +71,15 @@ O Flyway executa src/main/resources/db/migration/V1__initial_schema.sql; o Hiber
 | Usuários | POST /api/usuarios | GET /api/usuarios | GET /api/usuarios/{id} | PUT /api/usuarios/{id} | DELETE /api/usuarios/{id} |
 | Chamados | POST /api/chamados | GET /api/chamados | GET /api/chamados/{id} | PUT /api/chamados/{id} | DELETE /api/chamados/{id} |
 
-As listagens são paginadas: ?page=0&size=20&sort=id,asc. Criações retornam **201** e cabeçalho Location; exclusões retornam **204**. Ausências retornam **404**, dados inválidos **400**, e duplicidade ou exclusão de registro ainda referenciado **409**. O MySQL preserva as chaves estrangeiras.
+As listagens são paginadas: ?page=0&size=20&sort=id,asc. No Swagger, o campo `sort` é texto opcional: use `id,asc` ou deixe vazio. Criações retornam **201** e cabeçalho Location; exclusões retornam **204**. Ausências retornam **404**, dados inválidos **400**, e duplicidade ou exclusão de registro ainda referenciado **409**. O MySQL preserva as chaves estrangeiras.
 
 ### Exemplo: abrir chamado
 
 Cadastre antes um condomínio, uma categoria e um usuário do mesmo condomínio. Substitua os IDs pelos retornados:
 
-    curl -u admin:troque-este-acesso-local \
+    curl -u admin:12345678 \
       -H 'Content-Type: application/json' \
-      -d '{"condominioId":1,"categoriaId":1,"autorId":1,"titulo":"Vazamento","descricao":"Água no corredor do bloco A","localTexto":"Corredor bloco A","prioridadeSugerida":"ALTA"}' \
+      -d '{"condominioId":1,"categoriaId":1,"autorId":1,"titulo":"Vazamento","descricao":"Agua no corredor do bloco A","localTexto":"Corredor bloco A","prioridadeSugerida":"ALTA"}' \
       http://localhost:8080/api/chamados
 
 Ao abrir, o chamado inicia como ABERTO, PRIVADO e com prioridade efetiva NORMAL. No PUT, todos os campos do corpo de atualização são obrigatórios, exceto unidadeId e responsavelId. O status avança uma etapa por vez: ABERTO → EM_ANALISE → EM_ATENDIMENTO → RESOLVIDO → ENCERRADO. O autor e o condomínio originais não mudam. O responsável, quando informado, precisa ser um usuário MANUTENCAO do mesmo condomínio.
@@ -97,7 +97,7 @@ Ao abrir, o chamado inicia como ABERTO, PRIVADO e com prioridade efetiva NORMAL.
 
 Rode mvn clean test para os testes unitários e mvn clean package para produzir target/condofix-crud-1.0.0.jar. O script de smoke exige API e MySQL ativos, além de curl e Python 3.
 
-**Estado da verificação nesta entrega:** foram analisadas a sintaxe dos arquivos Java e JavaScript, o XML do Maven, os arquivos YAML e o script shell. Os arquivos estáticos foram servidos por HTTP e os contratos de autenticação e dos formulários foram conferidos com respostas simuladas. O ambiente em que o pacote foi montado não possui navegador local funcional, Maven, Docker ou serviço MySQL; por isso a interface no navegador, o build, os testes JUnit e o ciclo HTTP com banco real precisam ser executados pelos comandos acima antes da demonstração. Não há resultado de execução inventado neste pacote.
+**Verificação prática:** no Windows, o ciclo HTTP real de CRUD nos cinco recursos passou, a interface criou/editou/excluiu uma categoria, a listagem no Swagger retornou 200, e `docker compose build --no-cache api` concluiu `mvn clean package`. Um registro permaneceu acessível após reiniciar API e MySQL. Após atualizar o código, repita o build e o teste de fumaça para conferir os ajustes.
 
 ## Escopo desta entrega
 
