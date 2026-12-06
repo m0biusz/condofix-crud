@@ -99,6 +99,13 @@ Rode mvn clean test para os testes unitários e mvn clean package para produzir 
 
 **Verificação prática:** no Windows, o ciclo HTTP real de CRUD nos cinco recursos passou, a interface criou/editou/excluiu uma categoria, a listagem no Swagger retornou 200, e `docker compose build --no-cache api` concluiu `mvn clean package`. Um registro permaneceu acessível após reiniciar API e MySQL. Após atualizar o código, repita o build e o teste de fumaça para conferir os ajustes.
 
+## Apresentação da atividade (A1)
+
+- [Slides CondoFix em PowerPoint](docs/apresentacao/CondoFix_Apresentacao_UNOESC.pptx)
+- [Roteiro de 10 minutos e demonstração do CRUD](docs/apresentacao/ROTEIRO_APRESENTACAO.md)
+
+A apresentação cobre o problema, a arquitetura, o banco, a interface, os testes, o CRUD ao vivo, os desafios e os próximos passos. O vídeo com tela, câmera e microfone deve ser gravado pelo apresentador e publicado na atividade da UNOESC.
+
 ## Escopo desta entrega
 
 A modelagem completa do CondoFix também prevê comentários, anexos, histórico, notificações, relatórios e autenticação individual dos três perfis. **Esses recursos não estão implementados nesta atividade de CRUD.** Os perfis MORADOR, SINDICO e MANUTENCAO são dados de domínio; a API usa apenas uma conta administrativa de demonstração via HTTP Basic. Não a exponha publicamente sem HTTPS e sem implementar controle de acesso por condomínio para cada usuário.
