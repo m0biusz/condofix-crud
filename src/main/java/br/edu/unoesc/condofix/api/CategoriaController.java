@@ -9,6 +9,7 @@ import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -27,7 +28,7 @@ public class CategoriaController {
     }
     @GetMapping
     @Operation(summary = "Listar categorias com paginação")
-    public Page<CategoriaResponse> listar(@PageableDefault(size = 20, sort = "id") Pageable page) {
+    public Page<CategoriaResponse> listar(@ParameterObject @PageableDefault(size = 20, sort = "id") Pageable page) {
         return service.listarCategorias(page);
     }
     @GetMapping("/{id}")
